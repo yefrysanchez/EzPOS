@@ -1,5 +1,7 @@
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { localFetch as fetch } from "../../db/localApi";
 import { RootState } from "../../store/store";
+import { login } from "../../store/authSlice";
 
 import { FormEvent, useState } from "react";
 import AlertError from "../Alerts/AlertError";
@@ -8,21 +10,23 @@ import Loading from "../Loading/Loading";
 
 const ChangeTaxForm = () => {
   const { account } = useSelector((state: RootState) => state.auth);
+  const dispatch = useDispatch();
 
   const [tax, setTax] = useState(account?.taxPercentage);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setisLoading] = useState(false);
 
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   const handleTax = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
-    if(tax !== undefined){
+    if (tax !== undefined) {
       if (tax < 0) {
         return setError("Tax can NOT be less than 0");
       }
     }
+    setisLoading(true);
     try {
       const res = await fetch(`${url}auth/updateacc/${account?.id}`, {
         method: "PATCH",
@@ -38,6 +42,7 @@ const ChangeTaxForm = () => {
         setisLoading(false);
         throw new Error("An error occured. Please try later.");
       }
+      dispatch(login(await res.json()));
     } catch (error) {
       console.error(error);
       setError(`${error}`);
@@ -72,9 +77,8 @@ const ChangeTaxForm = () => {
           />
           <button
             type="submit"
-            className={`active:opacity-80 h-1/2 w-full p-2 ${
-              isLoading ? "bg-violet-700" : "bg-purple"
-            } transition duration-300  text-black font-bold rounded-lg`}
+            className={`active:opacity-80 h-1/2 w-full p-2 ${isLoading ? "bg-violet-700" : "bg-purple"
+              } transition duration-300  text-black font-bold rounded-lg`}
           >
             {isLoading ? <Loading /> : "Change"}
           </button>

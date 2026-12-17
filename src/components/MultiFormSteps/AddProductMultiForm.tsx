@@ -1,4 +1,5 @@
 import { FormEvent, useState } from "react";
+import { localFetch as fetch } from "../../db/localApi";
 import AlertError from "../Alerts/AlertError";
 import Loading from "../Loading/Loading";
 import ProductListMultiForm from "./ProductListMultiForm";
@@ -9,7 +10,7 @@ const AddProductMultiForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [trigger, setTrigger] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   // Redux ////////////
   const { category, account } = useSelector((state: RootState) => state.auth);

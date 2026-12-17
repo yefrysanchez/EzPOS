@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { localFetch as fetch } from "../../db/localApi";
 import { IoClose } from "react-icons/io5";
 import { useDispatch } from "react-redux";
 import { setCategories } from "../../store/authSlice";
@@ -11,7 +12,7 @@ const AddCategoryForm = () => {
 
   const [trigger, setTrigger] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   // Redux /////////////////
   const dispatch = useDispatch();

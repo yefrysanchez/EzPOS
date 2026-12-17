@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { localFetch as fetch } from "../../db/localApi";
 import { fadeUp } from "../../animations/animations";
 import { FormEvent, useState } from "react";
 import AlertError from "../Alerts/AlertError";
@@ -18,7 +19,7 @@ const Register: React.FC<FuncProp> = ({ setIsRegistered }) => {
   const [second, setSecond] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const url = import.meta.env.VITE_BACKEND + "auth/register";
+  const url = "auth/register";
   const navigate = useNavigate();
   // Redux /////////
   const dispatch = useDispatch();

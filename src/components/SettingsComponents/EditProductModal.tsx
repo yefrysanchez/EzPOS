@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { localFetch as fetch } from "../../db/localApi";
 import Loading from "../Loading/Loading";
 import { fade } from "../../animations/animations";
 import { motion } from "framer-motion";
@@ -33,7 +34,7 @@ const EditProductModal: React.FC<DeleteProductModalType> = ({
     undefined
   );
 
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   useEffect(() => {
     const foundProduct = products.find((p) => p.id === id);
@@ -47,9 +48,9 @@ const EditProductModal: React.FC<DeleteProductModalType> = ({
     setProductDetails((prev) =>
       prev
         ? {
-            ...prev,
-            [name]: name === "price" ? parseFloat(value) : value,
-          }
+          ...prev,
+          [name]: name === "price" ? parseFloat(value) : value,
+        }
         : prev
     );
   };

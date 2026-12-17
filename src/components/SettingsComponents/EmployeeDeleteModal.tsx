@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { localFetch as fetch } from "../../db/localApi";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import Loading from "../Loading/Loading";
 import { motion } from "framer-motion";
@@ -30,7 +31,7 @@ const EmployeeDeleteModal: React.FC<EmployeeDeleteModalType> = ({
   const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   const closeModal = () => {
     setEmployeeModal({ ...employeeModal, delete: !employeeModal.delete });

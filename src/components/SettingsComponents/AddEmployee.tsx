@@ -1,4 +1,5 @@
 import { ChangeEvent, FormEvent, useState } from "react";
+import { localFetch as fetch } from "../../db/localApi";
 import Loading from "../Loading/Loading";
 import AlertError from "../Alerts/AlertError";
 import { useSelector } from "react-redux";
@@ -21,7 +22,7 @@ const AddEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
   const [isAdmin, setIsAdmin] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
 
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   const handlePin = (e: ChangeEvent<HTMLInputElement>) => {
     setError(null);
@@ -69,13 +70,13 @@ const AddEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
     <>
       {isAdded ? (
         <div className="mt-4 max-w-md text-center">
-        <AlertSuccess alert="Employee added successful." />
-        <button
-          onClick={() => setIsAdded(false)}
-          className="w-full p-4 text-center bg-darkGray active:bg-gray rounded-xl text-white"
-        >
-          Add Another Employee
-        </button> </div>
+          <AlertSuccess alert="Employee added successful." />
+          <button
+            onClick={() => setIsAdded(false)}
+            className="w-full p-4 text-center bg-darkGray active:bg-gray rounded-xl text-white"
+          >
+            Add Another Employee
+          </button> </div>
       ) : (
         <form
           onSubmit={handleSubmit}

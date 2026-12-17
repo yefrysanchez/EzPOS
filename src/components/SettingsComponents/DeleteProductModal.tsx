@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { localFetch as fetch } from "../../db/localApi";
 import { IoIosCloseCircleOutline } from "react-icons/io";
 import Loading from "../Loading/Loading";
 import { motion } from "framer-motion";
@@ -26,7 +27,7 @@ const DeleteProductModal: React.FC<DeleteProductModalType> = ({
   const { products } = useSelector((state: RootState) => state.auth);
   const findProduct = products.find((prod) => prod.id === id);
 
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   const handleDelete = async () => {
     setIsLoading(true);

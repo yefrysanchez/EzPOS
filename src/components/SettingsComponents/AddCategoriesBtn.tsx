@@ -1,4 +1,5 @@
 import { AnimatePresence } from "framer-motion";
+import { localFetch as fetch } from "../../db/localApi";
 import { FormEvent, useEffect, useState } from "react";
 import { FaTrashCan } from "react-icons/fa6";
 import { useDispatch } from "react-redux";
@@ -10,7 +11,7 @@ import { ProductType } from "../../types/types";
 import Loading from "../Loading/Loading";
 
 const AddCategoriesBtn = () => {
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [trigger, setTrigger] = useState(false);

@@ -1,4 +1,5 @@
 import EmployeeEditDelete from "./EmployeeEditDelete";
+import { localFetch as fetch } from "../../db/localApi";
 import EmployeeDeleteModal from "./EmployeeDeleteModal";
 import EmployeeEditModal from "./EmployeeEditModal";
 import { AnimatePresence } from "framer-motion";
@@ -29,7 +30,7 @@ const EditDeleteEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const filtered = employees.filter((em) =>
@@ -95,7 +96,7 @@ const EditDeleteEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
         <AnimatePresence>
           {employeeModal.delete && (
             <EmployeeDeleteModal
-            em={em}
+              em={em}
               trigger={trigger}
               setTrigger={setTrigger}
               setEmployeeModal={setEmployeeModal}
@@ -104,7 +105,7 @@ const EditDeleteEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
           )}
           {employeeModal.edit && (
             <EmployeeEditModal
-            em={em}
+              em={em}
               trigger={trigger}
               setTrigger={setTrigger}
               setEmployeeModal={setEmployeeModal}

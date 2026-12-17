@@ -12,6 +12,7 @@ import EmployeeBadge from "./EmployeeBadge";
 import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../store/store";
 import { nextStep, setEmployees } from "../../store/authSlice";
+import { localFetch as fetch } from "../../db/localApi";
 
 
 
@@ -24,7 +25,7 @@ const Step1 = () => {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [trigger, setTrigger] = useState(false);
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
 
   const { employees, account } = useSelector((state: RootState) => state.auth);
@@ -81,7 +82,7 @@ const Step1 = () => {
       if (!res.ok) {
         throw new Error(`Error ${res.status}: Unable to create employees.`);
       }
-      
+
     } catch (e) {
       setError((e as Error).message || "An unexpected error occurred.");
     } finally {

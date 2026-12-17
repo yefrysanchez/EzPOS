@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { localFetch as fetch } from "../../db/localApi";
+import AlertError from "../Alerts/AlertError";
 import Loading from "../Loading/Loading";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -17,9 +19,10 @@ import { RootState } from "../../store/store";
 
 const Step3 = () => {
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   const { employees, category, products, account } = useSelector(
     (state: RootState) => state.auth
@@ -31,6 +34,7 @@ const Step3 = () => {
 
   const handleFinish = async () => {
     setIsLoading(true); // Start loading
+    setError(null);
     try {
       const res = await fetch(`${url}auth/updateacc/${account?.id}`, {
         method: "PATCH",
@@ -42,13 +46,14 @@ const Step3 = () => {
           taxPercentage: 0,
         }),
       });
-  
+
       if (!res.ok) {
-        throw new Error("An error occurred.");
+        const details = await res.json();
+        throw new Error(details.message || "An error occurred.");
       }
-  
+
       const data = await res.json();
-  
+
       // Simulating loading screen effect
       setTimeout(() => {
         dispatch(login(data));
@@ -56,7 +61,7 @@ const Step3 = () => {
       }, 3000);
     } catch (error) {
       console.error(error);
-      // Optionally set an error state here to notify the user
+      setError(error instanceof Error ? error.message : "Unable to finish setup.");
     } finally {
       // Reset loading state after the timeout
       setTimeout(() => {
@@ -64,7 +69,7 @@ const Step3 = () => {
       }, 3000); // Match this with the above timeout
     }
   };
-  
+
 
   const getEmployees = async () => {
     try {
@@ -113,6 +118,7 @@ const Step3 = () => {
 
   return (
     <div className="w-full px-4 pb-4">
+      {error && <AlertError error={error} />}
       <AnimatePresence>
         {isLoading && (
           <motion.div
@@ -152,9 +158,8 @@ const Step3 = () => {
             {employees.map((e) => (
               <div
                 key={e.id}
-                className={`${
-                  e.isAdmin ? "bg-darkGray text-white" : "bg-purple text-black"
-                } text-sm w-fit font-bold h-12 rounded-lg p-4 flex items-center gap-2`}
+                className={`${e.isAdmin ? "bg-darkGray text-white" : "bg-purple text-black"
+                  } text-sm w-fit font-bold h-12 rounded-lg p-4 flex items-center gap-2`}
               >
                 <span className="capitalize">{e.name}</span>
               </div>

@@ -1,21 +1,19 @@
 # EZ-POS
 
-EZ-POS is a user-friendly point-of-sale software designed to streamline retail operations. With its intuitive interface, EZ-POS allows businesses to manage sales, inventory, and customer data effortlessly. Features include real-time reporting, customizable receipts, and seamless integration with various payment processors. Whether you're running a café, boutique, or restaurant, EZ-POS simplifies transactions and enhances customer service, helping you focus on what matters most—growing your business.
+A personal point-of-sale frontend built with React, TypeScript, Vite, and SQLite.
 
-## Role and Contributions
+## Getting started
 
-My key contributions included designing the software architecture, developing the front-end interface, and backend development.
+Install dependencies with `npm install`, then run `npm run dev`. Open the URL printed by Vite and register a new local account. No backend server or `VITE_BACKEND` configuration is needed. Use `npm run build` to create a production build.
 
-## Technologies and Tools
+## Local data
 
-- **Languages:** Typescript, HTML, CSS
-- **Frameworks:** React, Node.js, TailwindCSS
-- **Database:** Postgres
-- **Payment Integration:** N/A
-- **Design Tools:** Behance
+SQLite runs in the browser through sql.js/WebAssembly. The SQLite database is stored in the browser's IndexedDB for the current origin; accounts, employees, categories, products, onboarding completion, and tax settings remain available after a reload or restart. The app must be served from localhost or HTTPS because password hashing uses the Web Crypto API.
 
-## Challenges and Solutions
+- Data belongs to this browser profile and origin, not to the project folder. Another browser, device, port, or hostname has a separate database. Clearing site data, private browsing, or browser storage eviction can delete it. There is currently no built-in backup or restore feature.
+- Existing backend accounts and data are **not** migrated automatically. Register again and recreate the data locally; keep the old database until any needed data is safely exported.
+- Passwords are salted and hashed, but this is a local-only app: browser storage and employee PINs are accessible to anyone with access to the browser profile. Login is not a security boundary and there is no password recovery.
+- Browsers supporting Web Locks coordinate database writes across tabs. On browsers without Web Locks, use a single tab to avoid conflicting writes.
+- The app still needs its frontend assets to be served; it is not configured as an installable offline app.
 
-**Challenge:** Many small retailers use manual processes for inventory management and sales tracking, leading to errors and wasted time. They often lack access to meaningful data analytics, making it challenging to understand sales trends and customer preferences.
-
-**Solution:** EZ-POS automates inventory management, providing real-time updates and alerts when stock levels are low. This reduces manual tracking and helps businesses make informed purchasing decisions. EZ-POS offers real-time reporting and analytics features, enabling business owners to gain insights into sales performance and customer behavior.
+The cart and payment screens remain simulations: orders are not saved, payments are not processed, and dashboard data is illustrative.

@@ -2,7 +2,7 @@ export type cartItemType = {
   id: number;
   name: string;
   price: number;
-  category: string
+  category: string;
   qty: number;
 };
 
@@ -11,15 +11,13 @@ export type cartType = {
   taxPorcentage: number;
 };
 
-
 export type AccountType = {
-  id: number ,
-  name: string ,
-  email: string ,
-  password: string ,
-  taxPercentage: number ,
-  firstLogin: boolean ,
-  createdAt: Date ;   
+  id: number;
+  name: string;
+  email: string;
+  taxPercentage: number;
+  firstLogin: boolean;
+  createdAt: Date;
 };
 
 export type EmployeeType = {
@@ -32,17 +30,17 @@ export type EmployeeType = {
 };
 
 export type CategoryType = {
-  id: number,
-  name: string,
-  accountId : number
-  createdAt: Date
-}
+  id: number;
+  name: string;
+  accountId: number;
+  createdAt: Date;
+};
 
 export type ProductType = {
-  id: number,
-  name: string,
-  price: number,
-  categoryId : number,
-  accountId: number,
-  createdAt: Date
-}
+  id: number;
+  name: string;
+  price: number;
+  categoryId: number;
+  accountId: number;
+  createdAt: Date;
+};

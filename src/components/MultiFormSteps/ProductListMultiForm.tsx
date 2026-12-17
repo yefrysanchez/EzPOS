@@ -1,4 +1,5 @@
 import { IoClose } from "react-icons/io5";
+import { localFetch as fetch } from "../../db/localApi";
 import { useSelector, useDispatch } from "react-redux";
 import { useEffect, useState } from "react";
 import { setProducts } from "../../store/authSlice";
@@ -9,18 +10,18 @@ import Loading from "../Loading/Loading";
 
 type PropsType = {
   trigger: boolean,
-  setTrigger: (bool:boolean) => void
+  setTrigger: (bool: boolean) => void
 }
 
-const ProductListMultiForm: React.FC<PropsType> = ({trigger, setTrigger}) => {
-  const { products, category } = useSelector((state:RootState) => state.auth);
+const ProductListMultiForm: React.FC<PropsType> = ({ trigger, setTrigger }) => {
+  const { products, category } = useSelector((state: RootState) => state.auth);
   const dispatch = useDispatch();
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string| null>(null);
-  const url = import.meta.env.VITE_BACKEND;
+  const [error, setError] = useState<string | null>(null);
+  const url = "";
 
-  const handleRemoveProduct = async (productId:number) => {
+  const handleRemoveProduct = async (productId: number) => {
     try {
       const res = await fetch(`${url}products/${productId}`, {
         method: "DELETE",
@@ -28,11 +29,11 @@ const ProductListMultiForm: React.FC<PropsType> = ({trigger, setTrigger}) => {
       if (!res.ok) {
         throw new Error(`Error: ${res.status}`);
       }
-      
+
     } catch (error) {
       console.error(`Error: ${error}`);
       setError("Failed to remove product.");
-    }finally{
+    } finally {
       setTrigger(!trigger);
     }
   };
@@ -68,10 +69,10 @@ const ProductListMultiForm: React.FC<PropsType> = ({trigger, setTrigger}) => {
         const productCategory = category.find((c) => c.id === p.categoryId);
         return (
           <motion.div
-          variants={fadeUp}
-          initial="initial"
-          animate="enter"
-          exit="exit"
+            variants={fadeUp}
+            initial="initial"
+            animate="enter"
+            exit="exit"
             key={p.id}
             className="bg-darkGray overflow-hidden h-24 rounded-lg w-full pl-2 flex justify-between"
           >

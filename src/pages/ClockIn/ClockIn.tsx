@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { localFetch as fetch } from "../../db/localApi";
 import ClockInComponent from "../../components/ClockInComponent/ClockInComponent";
 import KeyPad from "../../components/KeyPad/KeyPad";
 import { EmployeeType } from "../../types/types";
@@ -21,7 +22,7 @@ const ClockIn = () => {
   const navigate = useNavigate();
   const { employees } = useSelector((state: RootState) => state.auth);
 
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   const handleUser = (eUser: EmployeeType) => {
     setIsSelected(true);

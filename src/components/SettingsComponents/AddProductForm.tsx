@@ -1,4 +1,5 @@
 import { FormEvent, useState } from "react";
+import { localFetch as fetch } from "../../db/localApi";
 import AlertSuccess from "../Alerts/AlertSuccess";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
@@ -19,7 +20,7 @@ const AddProductForm: React.FC<AddProdtype> = ({ trigger, setTrigger }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const url = import.meta.env.VITE_BACKEND;
+  const url = "";
 
   const { category, account } = useSelector((state: RootState) => state.auth);
 
