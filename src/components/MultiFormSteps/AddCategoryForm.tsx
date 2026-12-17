@@ -6,12 +6,14 @@ import { setCategories } from "../../store/authSlice";
 import { useSelector } from "react-redux";
 import { RootState } from "../../store/store";
 import Loading from "../Loading/Loading";
+import AlertError from "../Alerts/AlertError";
 
 const AddCategoryForm = () => {
   const [input, setInput] = useState("");
 
   const [trigger, setTrigger] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const url = "";
 
   // Redux /////////////////
@@ -21,6 +23,11 @@ const AddCategoryForm = () => {
 
   const handleCategory = async () => {
     const trimmedInput = input.trim();
+    setError(null);
+    if (!trimmedInput) {
+      setError("Enter a category name.");
+      return;
+    }
     setIsLoading(true);
     try {
       const res = await fetch(`${url}productcategory`, {
@@ -34,12 +41,13 @@ const AddCategoryForm = () => {
         }),
       });
       if (!res.ok) {
-        setIsLoading(false);
-        throw new Error(`Response status: ${res.status}`);
+        const details = await res.json();
+        throw new Error(details.message || "Unable to add category.");
       }
       setInput("");
     } catch (error) {
       console.error(error);
+      setError(error instanceof Error ? error.message : "Unable to add category.");
     } finally {
       setIsLoading(false);
       setTrigger(!trigger);
@@ -48,6 +56,7 @@ const AddCategoryForm = () => {
 
   const removeCategory = async (id: number) => {
     setIsLoading(true);
+    setError(null);
     try {
       const res = await fetch(`${url}productcategory/${id}`, {
         method: "DELETE",
@@ -56,11 +65,12 @@ const AddCategoryForm = () => {
         },
       });
       if (!res.ok) {
-        setIsLoading(false);
-        throw new Error(`Response status: ${res.status}`);
+        const details = await res.json();
+        throw new Error(details.message || "Unable to remove category.");
       }
     } catch (error) {
       console.error(error);
+      setError(error instanceof Error ? error.message : "Unable to remove category.");
     } finally {
       setIsLoading(false);
       setTrigger(!trigger);
@@ -93,11 +103,13 @@ const AddCategoryForm = () => {
 
   return (
     <div className="mb-4 relative">
+      {error && <AlertError error={error} />}
       <input
         onKeyDown={handleKeyDown}
         onChange={(e) => setInput(e.target.value)}
         className="form-input mb-2"
         placeholder="Product Category"
+        aria-label="Category name"
         required
         type="text"
         value={input}
@@ -106,13 +118,13 @@ const AddCategoryForm = () => {
         <button
           disabled={isLoading}
           onClick={handleCategory}
-          className="bg-black py-2 px-3 rounded-xl font-bold text-white cursor-pointer"
+          className="min-h-11 rounded-xl bg-black px-5 py-2 font-bold text-white transition hover:bg-darkGray disabled:opacity-50"
           type="button"
         >
           Add
         </button>
       </div>
-      <div className="mt-4 flex flex-wrap gap-1 relative p-4 bg-lightGray/10 min-h-12 max-h-16 overflow-y-scroll rounded-lg">
+      <div className="relative mt-4 flex max-h-40 min-h-16 flex-wrap items-start gap-2 overflow-y-auto rounded-xl bg-lightGray/10 p-3">
         {isLoading && (
           <div className="bg-lightGray/40 absolute inset-0 rounded-lg flex justify-center">
             <Loading />
@@ -124,16 +136,17 @@ const AddCategoryForm = () => {
           category.map((category) => (
             <div
               key={category.id}
-              className="flex items-center gap-2 bg-darkGray text-white w-fit p-2 rounded-lg"
+              className="flex max-w-full items-center gap-2 rounded-lg bg-darkGray pl-3 text-white"
             >
-              <span className="capitalize">{category.name}</span>
+              <span className="min-w-0 break-all text-sm font-semibold capitalize">{category.name}</span>
               <button
                 disabled={isLoading}
                 onClick={() => removeCategory(category.id)}
                 type="button"
-                aria-label={`Remove ${category}`}
+                aria-label={`Remove ${category.name}`}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-xl text-red-300 transition hover:bg-white/10"
               >
-                <IoClose color="red" />
+                <IoClose />
               </button>
             </div>
           ))

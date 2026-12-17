@@ -27,6 +27,7 @@ const AddProductForm: React.FC<AddProdtype> = ({ trigger, setTrigger }) => {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
+    setError(null);
     try {
       const res = await fetch(`${url}products`, {
         method: "POST",
@@ -41,8 +42,8 @@ const AddProductForm: React.FC<AddProdtype> = ({ trigger, setTrigger }) => {
         }),
       });
       if (!res.ok) {
-        setIsLoading(false);
-        throw new Error(`${res.status}`);
+        const details = await res.json();
+        throw new Error(details.message || "Unable to add product.");
       }
       setName("")
       setPrice("")
@@ -50,7 +51,7 @@ const AddProductForm: React.FC<AddProdtype> = ({ trigger, setTrigger }) => {
       setIsAdded(true);
     } catch (error) {
       console.error(error);
-      setError(`${error}`);
+      setError(error instanceof Error ? error.message : "Unable to add product.");
     } finally {
       setIsLoading(false);
       setTrigger(!trigger);
@@ -76,8 +77,9 @@ const AddProductForm: React.FC<AddProdtype> = ({ trigger, setTrigger }) => {
           </div>
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-2 mt-4 max-w-md relative"
+            className="relative mt-4 flex w-full max-w-md flex-col gap-3"
           >
+            <div><h3 className="text-xl font-bold text-white">Add product</h3><p className="mt-1 text-sm text-lightGray">Add an item to your menu.</p></div>
             {isLoading && (
               <div className="absolute flex justify-center items-center h-full w-full bg-black/70 rounded-lg">
                 <Loading />
@@ -86,7 +88,8 @@ const AddProductForm: React.FC<AddProdtype> = ({ trigger, setTrigger }) => {
             <select
               onChange={(e) => setCategoryId(Number(e.target.value))}
               required
-              className="bg-darkGray p-4 w-ful capitalize rounded-xl text-white"
+              className="settings-input capitalize"
+              aria-label="Category"
               name="category"
               value={categoryId}
             >
@@ -103,16 +106,18 @@ const AddProductForm: React.FC<AddProdtype> = ({ trigger, setTrigger }) => {
               onChange={(e) => setName(e.target.value)}
               value={name}
               placeholder="Product Name"
-              className="bg-darkGray p-4 w-full rounded-xl text-white"
+              className="settings-input"
+              aria-label="Product name"
               type="text"
               name="Product Name"
               required
             />
             <input
-              onChange={(e) => setPrice(Number(e.target.value))}
+              onChange={(e) => setPrice(e.target.value)}
               value={price}
               placeholder="Price"
-              className="bg-darkGray p-4 w-full rounded-xl text-white"
+              className="settings-input"
+              aria-label="Price"
               type="number"
               name="price"
               required
@@ -122,7 +127,7 @@ const AddProductForm: React.FC<AddProdtype> = ({ trigger, setTrigger }) => {
 
             <input
               disabled={isLoading}
-              className="bg-emerald-600 cursor-pointer active:bg-emerald-800 p-4 w-full rounded-xl font-bold text-lg text-white"
+              className="settings-action w-full"
               type="submit"
               value="Add Product"
             />

@@ -62,18 +62,19 @@ const Register: React.FC<FuncProp> = ({ setIsRegistered }) => {
       variants={fadeUp}
       animate="enter"
       initial="initial"
-      className="bg-white text-black rounded-xl p-8 shadow-lg w-full max-w-[500px] "
+      className="my-auto w-full max-w-lg shrink-0 rounded-3xl bg-white p-6 text-black shadow-2xl shadow-black/10 sm:p-10"
     >
       <form onSubmit={handleSubmit} className="text-center mb-4">
-        <h1 className="text-3xl font-bold text-center mb-4">Register</h1>
+        <p className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-gray">EzPOS</p>
+        <h1 className="mb-3 text-center text-3xl font-bold tracking-tight sm:text-4xl">Create your account</h1>
         <h2 className="mb-8 text-gray-700">Please complete all fields</h2>
         {error && <AlertError error={error} />}
 
-        <div className="md:flex gap-2 mb-4">
+        <div className="mb-4 grid gap-4 sm:grid-cols-2 sm:gap-2">
           <input
             onChange={(e) => setFirst(e.target.value)}
             value={first}
-            className="bg-lightGray/10 placeholder:text-gray w-full p-4 rounded-xl mb-4 md:mb-0 block md:w-1/2 "
+            className="form-input"
             placeholder="First Name"
             required
             type="text"
@@ -81,7 +82,7 @@ const Register: React.FC<FuncProp> = ({ setIsRegistered }) => {
           <input
             onChange={(e) => setSecond(e.target.value)}
             value={second}
-            className="bg-lightGray/10 placeholder:text-gray w-full p-4 rounded-xl block md:w-1/2"
+            className="form-input"
             placeholder="Last Name"
             required
             type="text"
@@ -91,7 +92,7 @@ const Register: React.FC<FuncProp> = ({ setIsRegistered }) => {
         <input
           onChange={(e) => setEmail(e.target.value)}
           value={email}
-          className="bg-lightGray/10 placeholder:text-gray block w-full p-4 rounded-xl mb-4"
+          className="form-input mb-4"
           placeholder="Email"
           required
           type="email"
@@ -100,14 +101,14 @@ const Register: React.FC<FuncProp> = ({ setIsRegistered }) => {
         <input
           onChange={(e) => setPassword(e.target.value)}
           value={password}
-          className="bg-lightGray/10 placeholder:text-gray block w-full p-4 rounded-xl mb-4"
+          className="form-input mb-5"
           placeholder="Password"
           required
           type="password"
         />
 
         <button
-          className="bg-black text-white active:bg-gray text-xl duration-200 h-16 w-full p-4 rounded-xl font-bold cursor-pointer"
+          className="h-14 w-full rounded-xl bg-black p-4 text-base font-bold text-white transition hover:bg-darkGray active:scale-[0.98] disabled:opacity-60"
           type="submit"
           disabled={isLoading}
         >
@@ -117,12 +118,12 @@ const Register: React.FC<FuncProp> = ({ setIsRegistered }) => {
       <div>
         <h2 className="text-center font-bold">
           Already a member?{" "}
-          <span
+          <button type="button"
             onClick={() => setIsRegistered(true)}
-            className="text-violet-500 hover:underline cursor-pointer"
+            className="text-violet-700 hover:underline"
           >
             Login!
-          </span>
+          </button>
         </h2>
       </div>
     </motion.section>

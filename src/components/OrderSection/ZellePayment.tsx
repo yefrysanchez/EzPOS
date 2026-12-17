@@ -1,7 +1,7 @@
 import { useDispatch } from "react-redux";
 import { resetCart } from "../../store/cartSlice";
-import { motion } from "framer-motion";
-import { fadeUp } from "../../animations/animations";
+import { CiBarcode } from "react-icons/ci";
+import PaymentDialog from "./PaymentDialog";
 
 type ZellePaymentType = {
   setShowPaymentMethod: (bool: boolean) => void;
@@ -11,51 +11,24 @@ const ZellePayment: React.FC<ZellePaymentType> = ({ setShowPaymentMethod }) => {
   const dispatch = useDispatch();
 
   return (
-    <motion.div
-      variants={fadeUp}
-      initial="initial"
-      animate="enter"
-      exit="exit"
-      className="fixed select-none px-2 inset-0 bg-black/30 backdrop-blur-sm flex justify-center items-center"
-    >
-      <div className="max-w-md p-4 flex flex-col items-center w-full bg-white rounded-lg">
-        <div className="text-darkGray text-lg">
-          <p>
-            Scan Code to pay with{" "}
-            <span className="text-violet-700 font-bold">Zelle</span>
-          </p>
-        </div>
-        <div className="h-40 w-40">
-          <img
-            className="h-full w-full object-cover"
-            src="/qr.png"
-            alt="qr code image"
-          />
-        </div>
-
-        <div className="w-40">
-          <img
-            className="h-full object-cover"
-            src="/zelle.png"
-            alt="zelle logo"
-          />
-        </div>
-        <div className="mt-4 flex gap-4">
-          <button
-            onClick={() => setShowPaymentMethod(false)}
-            className="bg-darkGray py-2 px-4 rounded-lg text-lg"
-          >
-            Cancel{" "}
-          </button>
-          <button
-            onClick={() => dispatch(resetCart())}
-            className="bg-violet-700 py-2 px-4 rounded-lg text-lg"
-          >
-            Confirm Payment
-          </button>
-        </div>
+    <PaymentDialog title="Zelle payment" onClose={() => setShowPaymentMethod(false)}>
+      <CiBarcode aria-hidden="true" className="mx-auto my-6 text-7xl text-violet-700" />
+      <p className="mb-5 text-sm text-gray">This is a simulation. No payment is processed or saved; completing it only clears the cart.</p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <button
+          onClick={() => setShowPaymentMethod(false)}
+          className="min-h-12 flex-1 rounded-xl bg-lightGray/20 px-5 py-3 font-semibold text-black transition hover:bg-lightGray/30"
+        >
+          Cancel{" "}
+        </button>
+        <button
+          onClick={() => { setShowPaymentMethod(false); dispatch(resetCart()); }}
+          className="min-h-12 flex-1 rounded-xl bg-black px-5 py-3 font-semibold text-white transition hover:bg-darkGray"
+        >
+          Complete simulation
+        </button>
       </div>
-    </motion.div>
+    </PaymentDialog>
   );
 };
 

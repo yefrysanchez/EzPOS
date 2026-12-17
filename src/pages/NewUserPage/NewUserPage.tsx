@@ -8,7 +8,7 @@ import { useSelector } from "react-redux";
 
 const NewUserPage = () => {
   const { step } = useSelector((state: RootState) => state.auth);
-  const localStep:number = Number(localStorage.getItem("step")) || step
+  const localStep: number = Number(localStorage.getItem("step")) || step
   const multiFormSteps = (step: number) => {
     switch (step) {
       case 1:
@@ -16,7 +16,7 @@ const NewUserPage = () => {
       case 2:
         return <Step2 />
       case 3:
-          return <Step3 />
+        return <Step3 />
       default:
         return null;
     }
@@ -27,9 +27,9 @@ const NewUserPage = () => {
       className="bg-gradient-to-r
     from-pink
     via-blue
-    to-purple background-animate w-full h-dvh lg:min-h-screen flex p-1 flex-col justify-center items-center lg:p-2"
+    to-purple background-animate w-full min-h-0 flex-1 overflow-y-auto flex flex-col items-center p-4 py-6 sm:p-8"
     >
-      <div className="max-w-xl sm:min-h-[500px] h-fit w-full flex flex-col gap-8 items-center bg-white rounded-xl  overflow-y-scroll hide-scrollbar-webkit  hide-scrollbar-firefox">
+      <div className="my-auto flex h-fit min-h-[480px] w-full max-w-xl shrink-0 flex-col items-center gap-4 overflow-hidden rounded-3xl bg-white shadow-2xl shadow-black/10 sm:gap-6">
         <Stepper />
         {multiFormSteps(localStep)}
       </div>

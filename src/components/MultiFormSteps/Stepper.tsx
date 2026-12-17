@@ -3,21 +3,19 @@ import { RootState } from "../../store/store";
 
 const Stepper = () => {
   const { step } = useSelector((state: RootState) => state.auth);
-  const localStep:number = Number(localStorage.getItem("step")) || step
-  
+  const localStep: number = Number(localStorage.getItem("step")) || step
+
 
   return (
-    <ol className="sticky p-4 shadow-sm left-0 top-0 bg-white rounded-lg flex justify-center items-center max-w-xl w-full text-sm text-gray-500 font-medium sm:text-base">
+    <ol className="flex w-full items-center justify-between gap-1 border-b border-black/5 bg-white px-3 py-5 text-xs font-medium text-gray-500 sm:gap-2 sm:px-6 sm:text-sm">
       <li
-        className={`${
-          localStep >= 1 && "text-black"
-        } transition duration-500 flex md:w-full items-center   sm:after:content-[''] after:w-full after:h-1 after:border-b after:border-gray-200 after:border-1 after:hidden sm:after:inline-block after:mx-4 xl:after:mx-8`}
+        className={`${localStep >= 1 && "text-black"
+          } flex min-w-0 flex-1 items-center transition duration-500 after:mx-2 after:hidden after:h-px after:flex-1 after:bg-gray-200 after:content-[''] sm:after:block`}
       >
-        <div className="flex items-center whitespace-nowrap after:content-['/'] sm:after:hidden after:mx-2 ">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <span
-            className={`${
-              localStep >= 1 && "bg-black"
-            } transition duration-500 w-6 h-6 border select-none border-indigo-200 rounded-full flex justify-center items-center mr-3 text-sm text-white lg:w-10 lg:h-10`}
+            className={`${localStep >= 1 && "bg-black"
+              } flex h-7 w-7 shrink-0 select-none items-center justify-center rounded-full border border-indigo-200 text-xs text-gray-500 transition duration-500 sm:h-9 sm:w-9 ${localStep >= 1 ? "text-white" : ""}`}
           >
             1
           </span>{" "}
@@ -25,15 +23,13 @@ const Stepper = () => {
         </div>
       </li>
       <li
-        className={`${
-          localStep >= 2 && "text-black"
-        } transition duration-500 flex md:w-full items-center   sm:after:content-[''] after:w-full after:h-1 after:border-b after:border-gray-200 after:border-1 after:hidden sm:after:inline-block after:mx-4 xl:after:mx-8`}
+        className={`${localStep >= 2 && "text-black"
+          } flex min-w-0 flex-1 items-center transition duration-500 after:mx-2 after:hidden after:h-px after:flex-1 after:bg-gray-200 after:content-[''] sm:after:block`}
       >
-        <div className="flex items-center whitespace-nowrap after:content-['/'] sm:after:hidden after:mx-2 ">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <span
-            className={`${
-              localStep >= 2 && "bg-black"
-            } transition duration-500 w-6 h-6 border select-none border-indigo-200 rounded-full flex justify-center items-center mr-3 text-sm text-white lg:w-10 lg:h-10`}
+            className={`${localStep >= 2 && "bg-black"
+              } flex h-7 w-7 shrink-0 select-none items-center justify-center rounded-full border border-indigo-200 text-xs text-gray-500 transition duration-500 sm:h-9 sm:w-9 ${localStep >= 2 ? "text-white" : ""}`}
           >
             2
           </span>{" "}
@@ -41,15 +37,13 @@ const Stepper = () => {
         </div>
       </li>
       <li
-        className={`${
-          localStep >= 3 && "text-black"
-        } transition duration-500 flex md:w-fit flex-shrink-0 items-center text-gray-600 `}
+        className={`${localStep >= 3 && "text-black"
+          } transition duration-500 flex md:w-fit flex-shrink-0 items-center text-gray-600 `}
       >
-        <div className="flex items-center  ">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <span
-            className={`${
-              localStep >= 3 && "bg-black"
-            } transition duration-500 w-6 h-6 border select-none border-indigo-200 rounded-full flex justify-center items-center mr-3 text-sm text-white lg:w-10 lg:h-10`}
+            className={`${localStep >= 3 && "bg-black"
+              } flex h-7 w-7 shrink-0 select-none items-center justify-center rounded-full border border-indigo-200 text-xs text-gray-500 transition duration-500 sm:h-9 sm:w-9 ${localStep >= 3 ? "text-white" : ""}`}
           >
             3
           </span>{" "}

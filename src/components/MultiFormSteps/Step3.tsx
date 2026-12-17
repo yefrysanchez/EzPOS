@@ -54,19 +54,13 @@ const Step3 = () => {
 
       const data = await res.json();
 
-      // Simulating loading screen effect
-      setTimeout(() => {
-        dispatch(login(data));
-        navigate("/clockin");
-      }, 3000);
+      dispatch(login(data));
+      navigate("/clockin");
     } catch (error) {
       console.error(error);
       setError(error instanceof Error ? error.message : "Unable to finish setup.");
     } finally {
-      // Reset loading state after the timeout
-      setTimeout(() => {
-        setIsLoading(false);
-      }, 3000); // Match this with the above timeout
+      setIsLoading(false);
     }
   };
 
@@ -119,6 +113,7 @@ const Step3 = () => {
   return (
     <div className="w-full px-4 pb-4">
       {error && <AlertError error={error} />}
+      <div className="mb-5 text-center"><h1 className="text-2xl font-bold tracking-tight text-black">Review your setup</h1><p className="mt-1 text-sm text-gray">Everything look good? You can change these later in settings.</p></div>
       <AnimatePresence>
         {isLoading && (
           <motion.div
@@ -153,15 +148,15 @@ const Step3 = () => {
             Edit
           </button>
         </div>
-        <div className="bg-lightGray/10 h-24 w-full rounded-lg p-2 overflow-y-scroll hide-scrollbar-webkit hide-scrollbar-firefox">
+        <div className="max-h-36 min-h-20 w-full overflow-y-auto rounded-xl bg-lightGray/10 p-2">
           <div className="flex gap-2 flex-wrap">
             {employees.map((e) => (
               <div
                 key={e.id}
                 className={`${e.isAdmin ? "bg-darkGray text-white" : "bg-purple text-black"
-                  } text-sm w-fit font-bold h-12 rounded-lg p-4 flex items-center gap-2`}
+                  } max-w-full rounded-lg px-3 py-2 text-sm font-bold`}
               >
-                <span className="capitalize">{e.name}</span>
+                <span className="break-all capitalize">{e.name}</span>
               </div>
             ))}
           </div>
@@ -179,14 +174,14 @@ const Step3 = () => {
             Edit
           </button>
         </div>
-        <div className="bg-lightGray/10 h-24 w-full rounded-lg p-2 overflow-y-scroll hide-scrollbar-webkit hide-scrollbar-firefox">
+        <div className="max-h-36 min-h-20 w-full overflow-y-auto rounded-xl bg-lightGray/10 p-2">
           <div className="flex gap-2 flex-wrap">
             {category.map((e) => (
               <div
                 key={e.id}
-                className={`bg-darkGray text-white text-sm w-fit font-bold h-12 rounded-lg p-4 flex items-center gap-2`}
+                className="max-w-full rounded-lg bg-darkGray px-3 py-2 text-sm font-bold text-white"
               >
-                <span className="capitalize">{e.name}</span>
+                <span className="break-all capitalize">{e.name}</span>
               </div>
             ))}
           </div>
@@ -204,14 +199,14 @@ const Step3 = () => {
             Edit
           </button>
         </div>
-        <div className="bg-lightGray/10 h-24 w-full rounded-lg p-2 overflow-y-scroll hide-scrollbar-webkit hide-scrollbar-firefox">
+        <div className="max-h-36 min-h-20 w-full overflow-y-auto rounded-xl bg-lightGray/10 p-2">
           <div className="flex gap-2 flex-wrap">
             {products.map((e) => (
               <div
-                key={e.name}
-                className={`bg-darkGray text-white text-sm w-fit font-bold h-12 rounded-lg p-4 flex items-center gap-2`}
+                key={e.id}
+                className="max-w-full rounded-lg bg-darkGray px-3 py-2 text-sm font-bold text-white"
               >
-                <span className="capitalize">{e.name}</span>
+                <span className="break-all capitalize">{e.name}</span>
               </div>
             ))}
           </div>
@@ -221,14 +216,14 @@ const Step3 = () => {
         <button
           onClick={goBack}
           type="button"
-          className="bg-black placeholder:text-gray w-28 h-16 p-4 rounded-xl font-bold text-white cursor-pointer"
+          className="min-h-12 rounded-xl bg-lightGray/20 px-5 py-3 font-bold text-black transition hover:bg-lightGray/30"
         >
           Go back
         </button>
         <button
           disabled={isLoading}
           onClick={handleFinish}
-          className="bg-black  placeholder:text-gray w-28 h-16 p-4 rounded-xl font-bold text-white cursor-pointer disabled:opacity-60 disabled:cursor-auto"
+          className="min-h-12 rounded-xl bg-black px-6 py-3 font-bold text-white transition hover:bg-darkGray disabled:opacity-50"
           type="button"
         >
           Finish

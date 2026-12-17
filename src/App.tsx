@@ -6,7 +6,7 @@ function App() {
 
 
   return (
-    <main className='h-dvh flex lg:flex-row flex-col flex-shrink-0 bg-black font-inter text-lightGray'>
+    <main className='flex h-dvh min-h-0 w-full flex-col overflow-hidden bg-black font-inter text-lightGray lg:flex-row'>
       <RouterProvider router={router} />
     </main>
   )

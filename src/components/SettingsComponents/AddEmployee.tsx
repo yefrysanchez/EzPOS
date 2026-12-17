@@ -27,18 +27,18 @@ const AddEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
   const handlePin = (e: ChangeEvent<HTMLInputElement>) => {
     setError(null);
     const pinVal = e.target.value;
-    if (pinVal.length > 4) {
-      // Prevent adding more than 4 digits
-      setError("PIN can NOT be more than 4 Digits.");
-      return;
-    }
-    setPIN(pinVal);
+    if (/^\d{0,4}$/.test(pinVal)) setPIN(pinVal);
   };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
+    if (PIN.length !== 4) {
+      setError("PIN must contain 4 digits.");
+      setIsLoading(false);
+      return;
+    }
     try {
       const res = await fetch(`${url}employees`, {
         method: "POST",
@@ -54,16 +54,20 @@ const AddEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
         }),
       });
       if (!res.ok) {
-        setIsLoading(false);
-        throw new Error("An error has occured. Please try later.");
+        const details = await res.json();
+        throw new Error(details.message || "Unable to add employee.");
       }
+      setFirstName("");
+      setLastName("");
+      setPIN("");
+      setIsAdmin(false);
+      setTrigger(!trigger);
+      setIsAdded(true);
     } catch (error) {
       console.error(error);
-      setError(`${error}`);
+      setError(error instanceof Error ? error.message : "Unable to add employee.");
     } finally {
-      setTrigger(!trigger);
       setIsLoading(false);
-      setIsAdded(true)
     }
   };
   return (
@@ -80,16 +84,17 @@ const AddEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
       ) : (
         <form
           onSubmit={handleSubmit}
-          className="max-h-[300px]  text-white flex flex-col gap-2 max-w-md rounded-xl text-center overflow-y-scroll hide-scrollbar-webkit  hide-scrollbar-firefox"
+          className="mt-5 flex w-full max-w-md flex-col gap-3 text-white"
         >
           {error && <AlertError error={error} />}
-          <h3 className="font-bold text-2xl mt-2">Add Employee</h3>
+          <div className="mb-1"><h3 className="text-xl font-bold">Add employee</h3><p className="mt-1 text-sm text-lightGray">Create a profile and a four-digit PIN.</p></div>
           <input
             onChange={(e) => setFirstName(e.target.value)}
             value={firstName}
             name="First name"
             placeholder="First Name"
-            className="form-input"
+            className="settings-input"
+            aria-label="First name"
             required
             type="text"
           />
@@ -98,7 +103,8 @@ const AddEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
             value={lastName}
             name="Last name"
             placeholder="Last Name"
-            className="form-input"
+            className="settings-input"
+            aria-label="Last name"
             required
             type="text"
           />
@@ -107,27 +113,29 @@ const AddEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
             onChange={handlePin}
             value={PIN}
             placeholder="PIN"
-            className="form-input"
+            className="settings-input"
+            aria-label="Employee PIN"
             required
-            type="number"
+            type="text"
+            inputMode="numeric"
+            autoComplete="off"
+            maxLength={4}
           />
-          <div className="flex justify-center items-center gap-4 my-2">
-            <p>Is this employee an Admin?</p>
-            <label className="relative inline-flex items-center cursor-pointer">
-              <input
-                onChange={(e) => setIsAdmin(e.target.checked)}
-                type="checkbox"
-                className="sr-only peer"
-              />
-              <div className="w-9 h-5 bg-lightGray hover:bg-gray peer-focus:outline-0 peer-focus:ring-transparent rounded-full peer transition-all ease-in-out duration-500 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-indigo-600 hover:peer-checked:bg-indigo-700"></div>
-            </label>
-          </div>
-          <div className="flex mx-auto gap-2">
+          <label className="flex min-h-12 cursor-pointer items-center justify-between gap-4 rounded-xl border border-white/10 px-4 py-3 text-sm">
+            <span>Administrator access</span>
+            <input
+              onChange={(e) => setIsAdmin(e.target.checked)}
+              type="checkbox"
+              checked={isAdmin}
+              className="h-5 w-5 accent-purple"
+            />
+          </label>
+          <div className="flex gap-2">
             <button
               disabled={isLoading}
               name="submit"
               type="submit"
-              className="rounded-md min-w-[160px] h-[50px] px-6 py-2 bg-violet-600 text-white active:bg-green-700"
+              className="settings-action w-full"
             >
               {isLoading ? <Loading /> : "Add Employee"}
             </button>

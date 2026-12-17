@@ -27,6 +27,7 @@ const EmployeeBadge: React.FC<EmployeeBadgeType> = ({ name, isAdmin, id, setErro
   const url = ""
 
   const handleDelete = async (id: number) => {
+    setIsLoading(true);
     try {
       setError(null)
       const res = await fetch(`${url}employees/${id}`, {
@@ -54,7 +55,7 @@ const EmployeeBadge: React.FC<EmployeeBadgeType> = ({ name, isAdmin, id, setErro
       <span className="capitalize">
         {name}
       </span>
-      <button type="button" disabled={isLoading} onClick={() => handleDelete(id)} className="text-red-600 cursor-pointer">
+      <button type="button" aria-label={`Remove ${name}`} disabled={isLoading} onClick={() => handleDelete(id)} className="flex h-9 w-9 items-center justify-center rounded-lg text-red-400 transition hover:bg-white/10">
         <IoClose />
       </button>
     </div>

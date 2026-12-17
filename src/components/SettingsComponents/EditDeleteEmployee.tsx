@@ -34,7 +34,7 @@ const EditDeleteEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const filtered = employees.filter((em) =>
-      em.name.toLowerCase().includes(e.target.value)
+      em.name.toLowerCase().includes(e.target.value.toLowerCase())
     );
     setAllEmployee(filtered);
   };
@@ -71,12 +71,13 @@ const EditDeleteEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
         <input
           onChange={handleChange}
           placeholder="Search Employee"
-          className="max-w-md w-full p-4 rounded-xl bg-darkGray"
+          className="settings-input max-w-md"
+          aria-label="Search employees"
           type="search"
           name="search"
         />
       </div>
-      <div className="h-full relative mt-4 max-w-md w-full select-none flex flex-col gap-2 overflow-y-scroll hide-scrollbar-firefox hide-scrollbar-webkit">
+      <div className="relative mt-4 flex w-full max-w-md select-none flex-col gap-2">
         {error && <AlertError error={error} />}
         {isLoading && (
           <div className="absolute h-full w-full flex justify-center items-center bg-black/50">
@@ -93,6 +94,7 @@ const EditDeleteEmployee: React.FC<TriggerType> = ({ trigger, setTrigger }) => {
             />
           </div>
         ))}
+        {!isLoading && allEmployee.length === 0 && <p className="rounded-xl border border-dashed border-white/15 p-5 text-sm text-lightGray">No employees found.</p>}
         <AnimatePresence>
           {employeeModal.delete && (
             <EmployeeDeleteModal

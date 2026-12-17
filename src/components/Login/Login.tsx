@@ -63,10 +63,11 @@ const Login: React.FC<FuncProp> = ({ setIsRegistered }) => {
       variants={fadeUp}
       animate="enter"
       initial="initial"
-      className="bg-white text-black rounded-xl p-8 shadow-lg w-full max-w-[380px]"
+      className="my-auto w-full max-w-md shrink-0 rounded-3xl bg-white p-6 text-black shadow-2xl shadow-black/10 sm:p-10"
     >
       <form onSubmit={handleSubmit} className="text-center mb-4">
-        <h1 className="text-3xl font-bold text-center mb-4">Login</h1>
+        <p className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-gray">EzPOS</p>
+        <h1 className="mb-3 text-center text-3xl font-bold tracking-tight sm:text-4xl">Welcome back</h1>
         <h2 className="mb-8 text-gray-700">
           Please enter your Email and Password
         </h2>
@@ -75,33 +76,37 @@ const Login: React.FC<FuncProp> = ({ setIsRegistered }) => {
         <div className="mb-4 relative">
           <input
             onChange={(e) => setEmail(e.target.value)}
-            className="form-input"
+            className="form-input pr-14"
             placeholder="Email"
+            aria-label="Email"
+            autoComplete="email"
             required
             type="email"
             value={email}
           />
-          <div className="absolute top-3 right-2 text-3xl text-gray-400">
+          <div aria-hidden="true" className="pointer-events-none absolute top-3 right-2 text-3xl text-gray-400">
             <CiUser />
           </div>
         </div>
-        <div className="mb-2 relative">
+        <div className="mb-5 relative">
           <input
             onChange={(e) => setPassword(e.target.value)}
-            className="form-input"
+            className="form-input pr-14"
             placeholder="Password"
+            aria-label="Password"
+            autoComplete="current-password"
             required
             type="password"
             value={password}
           />
-          <div className="absolute top-3 right-2 text-3xl text-gray-400">
+          <div aria-hidden="true" className="pointer-events-none absolute top-3 right-2 text-3xl text-gray-400">
             <CiLock />
           </div>
         </div>
 
         <button
           disabled={isLoading}
-          className="bg-black placeholder:text-gray text-xl w-full h-16 p-4 rounded-xl font-bold text-white cursor-pointer"
+          className="h-14 w-full rounded-xl bg-black p-4 text-base font-bold text-white transition hover:bg-darkGray active:scale-[0.98] disabled:opacity-60"
           type="submit"
         >
           {isLoading ? <Loading /> : "Login"}
@@ -110,12 +115,12 @@ const Login: React.FC<FuncProp> = ({ setIsRegistered }) => {
       <div>
         <h2 className="text-center font-bold">
           Not a member yet?{" "}
-          <span
+          <button type="button"
             onClick={() => setIsRegistered(false)}
-            className="text-cyan-600 hover:underline cursor-pointer"
+            className="text-violet-700 hover:underline"
           >
             Register!
-          </span>
+          </button>
         </h2>
       </div>
     </motion.section>

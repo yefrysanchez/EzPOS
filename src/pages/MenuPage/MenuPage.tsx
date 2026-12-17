@@ -15,7 +15,7 @@ const MenuPage = () => {
   useEffect(() => {
     // for protected route purpose
     const storedClockedEmployee = localStorage.getItem("clocked");
-    
+
     if (storedClockedEmployee) {
       const clockedEmployeeData: EmployeeType = JSON.parse(
         storedClockedEmployee
@@ -32,7 +32,7 @@ const MenuPage = () => {
   }, [dispatch]);
 
   return (
-    <div className="h-dvh lg:h-screen lg:w-full flex flex-col bg-black overflow-hidden p-2">
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-black px-4 pb-6 pt-2 sm:px-6 lg:py-7">
       <Category activeTab={activeTab} setActiveTab={setActiveTab} />
       <ProductSection activeTab={activeTab} />
     </div>

@@ -26,19 +26,21 @@ const DashboardPage = () => {
 
 
   return (
-    <section className="h-dvh lg:h-screen w-full bg-black text-white p-2  overflow-y-scroll lg:overflow-y-auto lg:flex flex-col">
-      <div className="">
-        <h2 className="text-5xl font-bold text-white tracking-tighter">Dashboard</h2>
+    <section className="min-h-0 min-w-0 flex-1 overflow-y-auto bg-black px-4 pb-8 pt-2 text-white sm:px-6 lg:py-7">
+      <div>
+        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-purple">Overview</p>
+        <h2 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl">Dashboard</h2>
+        <p className="mt-2 text-sm text-lightGray">A snapshot of your business. Sample data shown.</p>
       </div>
-      <div className="h-1/2 lg:max-h-[300px] xl:h-full lg:flex-1 mt-4 grid grid-cols-2 gap-3 text-center lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4">
         {orders.map((order) => (
           <div
             key={order.title}
-            className="bg-darkGray rounded-xl flex items-center justify-center"
+            className="flex min-h-28 items-end rounded-2xl bg-darkGray p-4 sm:min-h-36 sm:p-5"
           >
-            <div className="flex flex-col p-4 gap-2">
-              <span>{order.title}</span>
-              <span className="text-2xl font-bold xl:text-[1.5vw]">
+            <div className="flex min-w-0 flex-col gap-2">
+              <span className="text-xs font-medium text-lightGray sm:text-sm">{order.title}</span>
+              <span className="break-words text-xl font-bold tracking-tight sm:text-2xl">
                 {order.title === "Revenue" || order.title === "Tip amount"
                   ? `$${order.value} `
                   : order.value}
@@ -48,11 +50,11 @@ const DashboardPage = () => {
         ))}
       </div>
 
-      <div className="lg:grid grid-cols-6 gap-4">
-        <div className="col-span-2">
+      <div className="mt-4 grid gap-4 xl:grid-cols-3">
+        <div className="min-w-0">
           <MostSold />
         </div>
-        <div className="border border-gray mt-4 rounded-xl p-4 col-span-4">
+        <div className="min-w-0 rounded-2xl border border-white/10 bg-darkGray/30 p-4 sm:p-5 xl:col-span-2">
           <OrdersChart />
         </div>
       </div>

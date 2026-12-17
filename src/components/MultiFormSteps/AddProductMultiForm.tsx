@@ -72,6 +72,7 @@ const AddProductMultiForm = () => {
           onChange={(e) => setCategoryInput(e.target.value)}
           required
           className="form-input"
+          aria-label="Category"
           name="category"
         >
           <option value="" disabled>
@@ -86,6 +87,7 @@ const AddProductMultiForm = () => {
         <input
           onChange={(e) => setProductInput(e.target.value)}
           placeholder="Product Name"
+          aria-label="Product name"
           className="form-input"
           type="text"
           name="productName"
@@ -98,6 +100,7 @@ const AddProductMultiForm = () => {
             setPriceInput(value === "" ? "" : Number(value)); // Allow empty input
           }}
           placeholder="Price"
+          aria-label="Price"
           className="form-input"
           type="number"
           name="price"
@@ -108,7 +111,7 @@ const AddProductMultiForm = () => {
         />
 
         <button
-          className="bg-emerald-600 h-16 cursor-pointer active:bg-emerald-800 p-4 w-full rounded-xl font-bold text-lg text-white"
+          className="min-h-12 w-full rounded-xl bg-black p-3 font-bold text-white transition hover:bg-darkGray disabled:opacity-50"
           type="submit"
           disabled={isLoading}
         >

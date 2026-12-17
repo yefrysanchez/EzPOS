@@ -18,7 +18,7 @@ const OrdersChart: React.FC = () => {
                 borderColor: '#C9CAEF', // Bar border color
                 borderWidth: 1, // Bar border width
                 label: "Orders Sold",
-                
+
             },
         ],
     };
@@ -26,30 +26,35 @@ const OrdersChart: React.FC = () => {
     // Options for the chart
     const options: ChartOptions<'bar'> = {
         responsive: true,
+        maintainAspectRatio: false,
         plugins: {
             legend: {
                 position: 'top',
+                labels: { color: '#b8b8b8' },
             },
             tooltip: {
                 callbacks: {
-                    label: function(tooltipItem) {
+                    label: function (tooltipItem) {
                         return `Orders Sold: ${tooltipItem.raw}`;
                     },
                 },
             },
         },
         scales: {
+            x: { ticks: { color: '#b8b8b8' }, grid: { color: 'rgba(255,255,255,0.06)' } },
             y: {
                 beginAtZero: true, // Start the y-axis at zero
+                ticks: { color: '#b8b8b8' },
+                grid: { color: 'rgba(255,255,255,0.06)' },
             },
         },
-        
+
     };
 
     return (
-        <div style={{ width: '100%' }}>
-            <h2>Orders Sold Each Day</h2>
-            <Bar data={data} options={options} />
+        <div className="w-full">
+            <h2 className="mb-4 text-lg font-bold">Orders Sold Each Day</h2>
+            <div className="h-64 w-full sm:h-80"><Bar data={data} options={options} /></div>
         </div>
     );
 };

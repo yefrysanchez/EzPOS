@@ -15,12 +15,14 @@ const ChangeTaxForm = () => {
   const [tax, setTax] = useState(account?.taxPercentage);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setisLoading] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   const url = "";
 
   const handleTax = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
+    setSaved(false);
     if (tax !== undefined) {
       if (tax < 0) {
         return setError("Tax can NOT be less than 0");
@@ -43,6 +45,7 @@ const ChangeTaxForm = () => {
         throw new Error("An error occured. Please try later.");
       }
       dispatch(login(await res.json()));
+      setSaved(true);
     } catch (error) {
       console.error(error);
       setError(`${error}`);
@@ -52,38 +55,39 @@ const ChangeTaxForm = () => {
   };
 
   return (
-    <div className="max-w-md ">
+    <div className="w-full max-w-md">
+      <div className="mb-4"><h3 className="text-xl font-bold text-white">Sales tax</h3><p className="mt-1 text-sm text-lightGray">Set the percentage applied to each order.</p></div>
       <AnimatePresence>{error && <AlertError error={error} />}</AnimatePresence>
-      <div className="flex items-center gap-2 w-full mb-2">
-        <div className="select-none flex flex-col leading-[1] justify-center items-center w-1/2 h-[130px] rounded-xl bg-darkGray text-[50px] font-bold text-purple">
-          <span>Tax</span>
-          <span>
-            <span className="text-lg">%</span>
-            {account?.taxPercentage}
-          </span>
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
+        <div className="flex min-h-32 select-none flex-col justify-center rounded-2xl bg-darkGray p-5">
+          <span className="text-xs font-semibold uppercase tracking-wider text-lightGray">Current rate</span>
+          <span className="mt-2 break-all text-4xl font-bold tracking-tight text-purple">{account?.taxPercentage ?? 0}%</span>
         </div>
         <form
           onSubmit={handleTax}
-          className="w-full max-w-[150px] h-[130px] flex flex-col gap-2"
+          className="flex w-full flex-col gap-2"
         >
           <input
-            onChange={(e) => setTax(Number(e.target.value))}
+            onChange={(e) => { setTax(e.target.value === "" ? undefined : Number(e.target.value)); setSaved(false); }}
             value={tax}
             step="0.01"
+            min="0"
             required
             placeholder="Tax %"
-            className="bg-darkGray w-full p-2 rounded-lg text-center h-1/2"
+            aria-label="Tax percentage"
+            className="settings-input"
             type="number"
           />
           <button
             type="submit"
-            className={`active:opacity-80 h-1/2 w-full p-2 ${isLoading ? "bg-violet-700" : "bg-purple"
-              } transition duration-300  text-black font-bold rounded-lg`}
+            disabled={isLoading}
+            className="settings-action w-full"
           >
             {isLoading ? <Loading /> : "Change"}
           </button>
         </form>
       </div>
+      {saved && <p role="status" className="mt-3 text-sm text-green">Tax rate updated.</p>}
     </div>
   );
 };

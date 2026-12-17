@@ -46,33 +46,33 @@ const PaymentSect = () => {
   }
 
   return (
-    <div className="h-fit / lg:mt-auto">
+    <div className="shrink-0 border-t border-white/10 pt-2">
       <div>
-        <div className="border-b py-4 border-dotted">
+        <div className="space-y-2 border-b border-dotted border-white/20 py-4">
           <div className="flex justify-between">
-            <span className="text-base lg:text-sm">Subtotal</span>
-            <span className="font-bold text-xl lg:text-base">
+            <span className="text-sm text-lightGray">Subtotal</span>
+            <span className="text-sm font-bold">
               ${sub.toFixed(2)}
             </span>
           </div>
           <div className="flex justify-between">
-            <span className="text-base lg:text-sm">
+            <span className="text-sm text-lightGray">
               Tax {account?.taxPercentage || 0}%
             </span>
-            <span className="font-bold text-xl lg:text-base">
+            <span className="text-sm font-bold">
               ${tax.toFixed(2)}
             </span>
           </div>
         </div>
         <div className="flex justify-between py-4">
-          <span className="text-xl font-bold lg:text-sm">Total</span>
-          <span className="font-bold text-xl lg:text-base">
+          <span className="text-base font-bold">Total</span>
+          <span className="text-xl font-bold">
             ${total.toFixed(2)}
           </span>
         </div>
       </div>
 
-      <div className="text-sm font-bold text-lightGray tracking-tighter mb-1 / lg:text-xs">
+      <div className="mb-2 text-xs font-bold uppercase tracking-wider text-lightGray">
         <span>Payment Method</span>
       </div>
       <div>

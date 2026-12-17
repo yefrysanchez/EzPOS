@@ -58,18 +58,20 @@ const ClockIn = () => {
   }, []);
 
   return (
-    <div className="flex h-dvh lg:min-h-screen w-full">
-      <div className="w-full flex flex-col items-center justify-center pb-4">
+    <div className="relative flex min-h-0 w-full flex-1 overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col items-center overflow-y-auto px-4 py-8 sm:px-8">
         <motion.div
           variants={fadeUp}
           initial="initial"
           animate="enter"
-          className={`${isSelected ? "w-1/2" : "w-full"} p-12 overflow-hidden `}
+          className="my-auto w-full max-w-lg py-6"
         >
-          <h1 className="font-bold text-white text-4xl text-center mb-8">
+          <p className="mb-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-purple">EzPOS · Team access</p>
+          <h1 className="mb-2 text-center text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Welcome Back!
           </h1>
-          <div className="flex flex-col overflow-y-scroll h-5/6 hide-scrollbar-webkit hide-scrollbar-firefox">
+          <p className="mb-8 text-center text-sm text-lightGray">Select your name to clock in.</p>
+          <div className="flex max-h-[50dvh] flex-col gap-2 overflow-y-auto hide-scrollbar-webkit hide-scrollbar-firefox">
             <>
               {isLoading ? (
                 <>
@@ -77,7 +79,7 @@ const ClockIn = () => {
                 </>
               ) : (
                 employees.map((e: EmployeeType) => (
-                  <button key={e.name} onClick={() => handleUser(e)}>
+                  <button key={e.id} onClick={() => handleUser(e)} className="rounded-xl transition hover:brightness-125">
                     <ClockInComponent user={e} />
                   </button>
                 ))
@@ -88,7 +90,7 @@ const ClockIn = () => {
         <button
           disabled={isLoading}
           onClick={handleLogout}
-          className={`flex flex-shrink-0 items-center justify-center gap-2 border border-red-600 text-red-600 transition active:text-white active:bg-red-700 h-12 w-full max-w-[300px] rounded-lg`}
+          className="flex h-12 w-full max-w-[300px] shrink-0 items-center justify-center gap-2 rounded-xl border border-red-400/40 text-red-400 transition hover:bg-red-500/10 active:bg-red-700 active:text-white"
           type="button"
         >
           <span>Logout</span>
@@ -98,7 +100,7 @@ const ClockIn = () => {
         </button>
       </div>
       {isSelected && (
-        <div className={`lg:w-1/2 absolute lg:static inset-0 xl:flex-shrink-0`}>
+        <div className="absolute inset-0 z-40 lg:static lg:w-1/2 lg:shrink-0">
           <KeyPad user={user} setIsSelected={setIsSelected} />
         </div>
       )}

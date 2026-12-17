@@ -64,9 +64,9 @@ const EmployeeDeleteModal: React.FC<EmployeeDeleteModalType> = ({
       initial="initial"
       animate="enter"
       exit="exit"
-      className="fixed backdrop-blur-sm top-0 right-0 left-0 px-4 bottom-0 bg-black/20 border border-darkGray flex justify-center items-center"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
     >
-      <div className="bg-white p-4 flex flex-col justify-center items-center text-center h-full w-full max-h-[300px] max-w-md rounded-xl">
+      <div className="my-auto flex w-full max-w-md flex-col items-center justify-center rounded-2xl bg-white p-6 text-center text-darkGray shadow-2xl">
         <div className="text-red-600 text-7xl">
           <IoIosCloseCircleOutline />
         </div>

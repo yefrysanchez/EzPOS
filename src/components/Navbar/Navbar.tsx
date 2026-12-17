@@ -24,36 +24,43 @@ const Navbar = () => {
     }
   }, [dispatch]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [isOpen]);
+
   return (
-    <nav className={`relative  h-16 /  lg:h-dvh w-full lg:max-w-[230px]`}>
-      <button className="text-3xl text-white flex items-center h-full pl-3 / lg:hidden">
-        <HiMenuAlt2 onClick={() => setIsOpen(true)} />
+    <nav className="relative z-30 flex h-16 w-full shrink-0 items-center border-b border-white/5 px-4 lg:h-full lg:w-56 lg:border-b-0 lg:border-r lg:px-0">
+      <button type="button" onClick={() => setIsOpen(true)} aria-label="Open navigation" aria-expanded={isOpen} className="flex h-11 w-11 items-center justify-center rounded-xl text-3xl text-white transition hover:bg-darkGray lg:hidden">
+        <HiMenuAlt2 />
       </button>
+      <span className="ml-2 text-xl font-bold tracking-tight text-white lg:hidden">Ez<span className="text-purple">POS</span></span>
       <div
-        className={`${
-          isOpen ? "fixed" : "hidden"
-        } left-0 top-0 h-dvh w-3/4 bg-black z-50  / lg:w-full lg:block`}
+        className={`${isOpen ? "fixed" : "hidden"
+          } left-0 top-0 z-50 h-dvh w-[min(85vw,300px)] overflow-y-auto border-r border-white/10 bg-black shadow-2xl lg:static lg:block lg:h-full lg:w-full lg:border-0 lg:shadow-none`}
       >
-        <div className="text-white flex justify-between p-4 mb-4">
-          <div className={`text-4xl font-bold tracking-tighter / lg:text-3xl`}>
-            <h1>EzPOS</h1>
+        <div className="mb-6 flex items-center justify-between p-5 text-white lg:px-5 lg:py-7">
+          <div className="text-3xl font-bold tracking-tighter">
+            <h1>Ez<span className="text-purple">POS</span></h1>
           </div>
-          <button className="text-5xl lg:hidden">
-            <IoClose onClick={() => setIsOpen(false)} />
+          <button type="button" onClick={() => setIsOpen(false)} aria-label="Close navigation" className="rounded-lg p-1 text-4xl lg:hidden">
+            <IoClose />
           </button>
         </div>
-        <ul className="text-2xl grid gap-4 px-4 / lg:w-full lg:text-xl">
+        <ul className="grid gap-2 px-4 text-base font-semibold">
           {links.map((link) => (
             <NavLink
               to={`/${link}`}
               onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
-                `${
-                  isActive ? "bg-darkGray text-white" : ""
-                } hover:bg-darkGray hover:text-white capitalize duration-200 p-2 rounded-lg w-4/5 lg:w-full ${
-                  !clockedEmployee?.isAdmin &&
-                  (link === "dashboard" || link === "settings") &&
-                  "hidden"
+                `${isActive ? "bg-darkGray text-white" : ""
+                } hover:bg-darkGray hover:text-white capitalize duration-200 px-4 py-3 rounded-xl w-full ${!clockedEmployee?.isAdmin &&
+                (link === "dashboard" || link === "settings") &&
+                "hidden"
                 }`
               }
               key={link}
@@ -62,21 +69,21 @@ const Navbar = () => {
             </NavLink>
           ))}
 
-          <li
-            onClick={() => {
+          <li>
+            <button type="button" onClick={() => {
               dispatch(clockout());
               navigate("/clockin");
             }}
-            className="text-red-500 border select-none cursor-pointer active:bg-red-500 active:text-black duration-200 p-2 rounded-lg "
-          >
-            Clock Out
+              className="mt-4 w-full rounded-xl border border-red-400/40 px-4 py-3 text-left text-red-400 transition hover:bg-red-500/10">
+              Clock Out
+            </button>
           </li>
         </ul>
       </div>
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className="bg-black/20 z-40 fixed inset-0 backdrop-blur-sm"
+          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
         ></div>
       )}
     </nav>

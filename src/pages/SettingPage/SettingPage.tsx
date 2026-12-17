@@ -15,7 +15,7 @@ import AddCategoriesBtn from "../../components/SettingsComponents/AddCategoriesB
 import { getCategory, getProducts } from "../../utils/apiFunctions";
 
 const SettingPage = () => {
-  const [activeTab, setActiveTab] = useState<string>("");
+  const [activeTab, setActiveTab] = useState<string>("Categories");
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -53,13 +53,15 @@ const SettingPage = () => {
   }, [dispatch]);
 
   return (
-    <section className="h-dvh lg:h-screen w-full bg-black flex flex-col p-2">
-      <div className="mb-4">
-        <h2 className="text-5xl font-bold text-white tracking-tighter">
+    <section className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto bg-black px-4 pb-8 pt-2 sm:px-6 lg:py-7">
+      <div className="mb-6">
+        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.2em] text-purple">Manage your business</p>
+        <h2 className="text-3xl font-bold tracking-tighter text-white sm:text-4xl">
           Settings
         </h2>
+        <p className="mt-2 text-sm text-lightGray">Make your point of sale your own.</p>
       </div>
-      <div className="flex-shrink-0  flex gap-2 overflow-x-scroll hide-scrollbar-webkit hide-scrollbar-firefox mb-4">
+      <div className="mb-6 flex shrink-0 gap-2 overflow-x-auto pb-2 hide-scrollbar-webkit hide-scrollbar-firefox sm:gap-3">
         <SettingsBtn
           setActiveTab={setActiveTab}
           activeTab={activeTab}
@@ -85,7 +87,7 @@ const SettingPage = () => {
           icon={PiSealPercentFill}
         />
       </div>
-      <div className="">{tabs()}</div>
+      <div className="min-w-0">{tabs()}</div>
     </section>
   );
 };

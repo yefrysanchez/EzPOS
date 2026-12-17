@@ -11,7 +11,7 @@ type EmployeeEditDeleteType = {
   empl: EmployeeType
   setEmployeeModal: (bool: ModalType) => void;
   employeeModal: ModalType;
-  setEm: (em:EmployeeType) => void
+  setEm: (em: EmployeeType) => void
 };
 
 const EmployeeEditDelete: React.FC<EmployeeEditDeleteType> = ({
@@ -31,23 +31,26 @@ const EmployeeEditDelete: React.FC<EmployeeEditDeleteType> = ({
   };
 
   return (
-    <div className="border border-darkGray p-4 rounded-xl flex items-center gap-2 font-bold text-white">
-      <div className="text-black capitalize font-bold tracking-tighter bg-white rounded-full h-10 w-10 flex justify-center items-center text-xl">
+    <div className="flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-darkGray/40 p-3 font-bold text-white">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-purple text-xl font-bold capitalize tracking-tighter text-black">
         <span>{empl.name[0]}</span>
       </div>
-      <div>
-        <span className="capitalize">{empl.name}</span>
+      <div className="min-w-0 flex-1">
+        <span className="block break-words capitalize">{empl.name}</span>
+        <span className="text-xs font-normal text-lightGray">{empl.isAdmin ? "Admin" : "Employee"}</span>
       </div>
-      <div className="ml-auto flex gap-4 text-xl mr-4">
+      <div className="ml-auto flex shrink-0 gap-1 text-lg">
         <button
           onClick={toggleEditModal}
-          className="active:opacity-70 duration-200"
+          aria-label={`Edit ${empl.name}`}
+          className="flex h-11 w-11 items-center justify-center rounded-xl transition hover:bg-white/10"
         >
           <FaRegEdit />
         </button>
         <button
           onClick={toggleDeleteModal}
-          className="active:text-red-600 duration-200"
+          aria-label={`Delete ${empl.name}`}
+          className="flex h-11 w-11 items-center justify-center rounded-xl transition hover:bg-red-400/10 hover:text-red-400"
         >
           <FaTrashCan />
         </button>

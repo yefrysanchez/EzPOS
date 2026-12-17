@@ -37,7 +37,7 @@ const AddProduct: React.FC<AddProductType> = ({
       category
     };
     dispatch(addToCart(item));
-  
+
   };
 
   const handleAddQty = (id: number) => {
@@ -50,15 +50,14 @@ const AddProduct: React.FC<AddProductType> = ({
 
   return (
     <div
-      className={`${itemQty === 0 && !itemIsinCart ? "bg-darkGray" : "bg-purple"} ${
-        itemQty === 0 && !itemIsinCart ? "text-white" : ""
-      } active:scale-95 duration-200 text-black flex-shrink-0  p-4 h-[140px] md:h-[130px] select-none flex flex-col w-full max-w-[150px]  rounded-xl`}
+      className={`${itemQty === 0 && !itemIsinCart ? "bg-darkGray" : "bg-purple"} ${itemQty === 0 && !itemIsinCart ? "text-white" : "text-black"
+        } flex min-h-40 min-w-0 select-none flex-col rounded-2xl p-4 transition duration-200`}
     >
-      <div className="text-xs text-lightGray">
+      <div className={`truncate text-xs capitalize ${itemQty === 0 ? "text-lightGray" : "text-gray"}`}>
         <span>{category}</span>
       </div>
       <div className="flex flex-col text-start ">
-        <span className="font-bold capitalize text-base overflow-hidden text-nowrap whitespace-nowrap text-ellipsis">
+        <span className="truncate text-base font-bold capitalize">
           {name}
         </span>
         <span
@@ -67,20 +66,20 @@ const AddProduct: React.FC<AddProductType> = ({
           ${price.toFixed(2)}
         </span>
       </div>
-      {itemQty  > 0 ? (
+      {itemQty > 0 ? (
         <div className="flex justify-between items-center mt-auto gap-1 w-full">
-          <button className="text-4xl" onClick={() => handleSubQty(id)}>
+          <button aria-label={`Remove one ${name}`} className="rounded-lg text-4xl" onClick={() => handleSubQty(id)}>
             <CiSquareMinus />
           </button>
           <span>{itemQty}</span>
-          <button className="text-4xl" onClick={() => handleAddQty(id)}>
+          <button aria-label={`Add one ${name}`} className="rounded-lg text-4xl" onClick={() => handleAddQty(id)}>
             <CiSquarePlus className="" />
           </button>
         </div>
       ) : (
         <button
           onClick={() => handleAddBtn(id, name, price)}
-          className="bg-white text-black rounded-full mt-auto text-sm py-1"
+          className="mt-auto min-h-10 rounded-xl bg-white py-2 text-sm font-semibold text-black transition hover:bg-purple active:scale-95"
         >
           Add to Cart
         </button>

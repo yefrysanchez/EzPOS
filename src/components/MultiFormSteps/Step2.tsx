@@ -21,7 +21,7 @@ const Step2 = () => {
 
 
   const dispatch = useDispatch()
-  const {category, products} = useSelector((state:RootState) => state.auth)
+  const { category, products } = useSelector((state: RootState) => state.auth)
 
   const goBack = () => {
     dispatch(backStep())
@@ -53,21 +53,21 @@ const Step2 = () => {
     >
       <CategoryProductTabs tab={tab} setTab={setTab} />
       {error && <AlertError error={error} />}
-      <span className="text-sm font-bold my-4 flex items-center justify-center gap-1"><span>Please create at least 1 category and 1 product to continue.</span><i ><TiInfoOutline  size={25}/></i> </span>
+      <div className="my-4 flex items-start gap-2 rounded-xl bg-blue/30 p-3 text-left text-sm text-darkGray"><TiInfoOutline className="mt-0.5 shrink-0 text-xl" aria-hidden="true" /><span>Add at least one category and one product to continue.</span></div>
       {tabs(tab)}
       <div className=" flex justify-between mt-auto">
         <button
           onClick={goBack}
           type="button"
-          className="bg-black placeholder:text-gray w-28 h-16 p-4 rounded-xl font-bold text-white cursor-pointer"
+          className="min-h-12 rounded-xl bg-lightGray/20 px-5 py-3 font-bold text-black transition hover:bg-lightGray/30"
         >
           Go back
         </button>
         <button
           onClick={handleNext}
           disabled={category.length < 1 || products.length < 1}
-          className="bg-black placeholder:text-gray w-28 h-16 p-4 rounded-xl font-bold text-white cursor-pointer disabled:opacity-60 disabled:cursor-auto"
-          type="submit"
+          className="min-h-12 rounded-xl bg-black px-6 py-3 font-bold text-white transition hover:bg-darkGray disabled:opacity-50"
+          type="button"
         >
           Next
         </button>

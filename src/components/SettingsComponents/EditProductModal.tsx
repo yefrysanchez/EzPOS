@@ -77,17 +77,16 @@ const EditProductModal: React.FC<DeleteProductModalType> = ({
         }),
       });
       if (!res.ok) {
-        setIsLoading(false);
-        throw new Error(`${res.status}`);
+        const details = await res.json();
+        throw new Error(details.message || "Unable to edit product.");
       }
       setTrigger(!trigger);
+      setModal({ edit: false, delete: false });
     } catch (error) {
       console.error("Error editing product:", error);
-      setErrorMessage("Failed to edit the product. Please try again.");
+      setErrorMessage(error instanceof Error ? error.message : "Unable to edit product.");
     } finally {
-      setTrigger(!trigger)
       setIsLoading(false);
-      setModal({ edit: false, delete: false });
     }
   };
 
@@ -97,11 +96,11 @@ const EditProductModal: React.FC<DeleteProductModalType> = ({
       initial="initial"
       animate="enter"
       exit="exit"
-      className="fixed backdrop-blur-sm top-0 right-0 left-0 px-4 bottom-0 bg-black/20 border border-darkGray flex justify-center items-center"
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/60 p-4 backdrop-blur-sm"
     >
       <form
         onSubmit={handleEdit}
-        className="w-full flex flex-col gap-2 max-w-md bg-white p-4 rounded-xl text-center"
+        className="my-auto flex w-full max-w-md flex-col gap-3 rounded-2xl bg-white p-6 text-center shadow-2xl"
       >
         <h3 className="text-black font-bold text-2xl">Edit Product</h3>
 
@@ -112,7 +111,8 @@ const EditProductModal: React.FC<DeleteProductModalType> = ({
           value={productDetails?.name || ""}
           onChange={handleInputChange}
           placeholder="Name"
-          className="text-black border border-gray p-2 rounded-lg"
+          aria-label="Product name"
+          className="form-input"
           required
           type="text"
         />
@@ -121,7 +121,8 @@ const EditProductModal: React.FC<DeleteProductModalType> = ({
           name="categoryId"
           value={productDetails?.categoryId || ""}
           onChange={handleInputChange}
-          className="text-black border border-gray p-2 rounded-lg capitalize"
+          aria-label="Category"
+          className="form-input capitalize"
           required
         >
           {category.map((c) => (
@@ -133,17 +134,20 @@ const EditProductModal: React.FC<DeleteProductModalType> = ({
 
         <input
           name="price"
-          value={productDetails?.price || ""}
+          value={productDetails?.price ?? ""}
           onChange={handleInputChange}
           placeholder="Price"
-          className="text-black border border-gray p-2 rounded-lg"
+          aria-label="Price"
+          className="form-input"
           required
           type="number"
           step={0.01}
+          min={0}
         />
 
         <div className="flex mx-auto gap-2">
           <button
+            type="button"
             onClick={() => setModal({ edit: false, delete: false })}
             className="rounded-md min-w-[100px] px-6 py-2 bg-lightGray text-white active:bg-gray"
           >
@@ -152,6 +156,7 @@ const EditProductModal: React.FC<DeleteProductModalType> = ({
 
           <button
             type="submit"
+            disabled={isLoading}
             className="rounded-md min-w-[100px] px-6 py-2 bg-violet-600 text-white active:bg-green-700"
           >
             {isLoading ? <Loading /> : "Edit"}

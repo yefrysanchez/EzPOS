@@ -36,7 +36,7 @@ const EditDeleteProduct: React.FC<EditDeleteType> = ({
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     const filteredProducts = products.filter((p) =>
-      p.name.toLowerCase().includes(e.target.value)
+      p.name.toLowerCase().includes(e.target.value.toLowerCase())
     );
     setAllProds(filteredProducts);
   };
@@ -67,37 +67,41 @@ const EditDeleteProduct: React.FC<EditDeleteType> = ({
         <input
           onChange={handleSearch}
           placeholder="Search Product"
-          className="w-full text-white bg-darkGray p-4 rounded-xl mt-4"
+          className="settings-input mt-4"
+          aria-label="Search products"
           type="search"
           name="search"
         />
       </div>
-      <div className="max-h-[37vh] flex flex-col gap-2 overflow-y-scroll hide-scrollbar-firefox hide-scrollbar-webkit">
+      <div className="flex flex-col gap-2">
         {allProds.map((p) => (
-          <div key={p.id} className="flex items-center border rounded-xl p-4">
-            <div className="flex flex-col ">
-              <span className="font-bold text-white text-xl capitalize">
+          <div key={p.id} className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-darkGray/40 p-3 pl-4">
+            <div className="flex min-w-0 flex-1 flex-col">
+              <span className="break-words font-semibold capitalize text-white">
                 {p.name}
               </span>
               <span className="text-sm">${p.price.toFixed(2)}</span>
               <span className="capitalize">{findCategory(p.categoryId)}</span>
             </div>
-            <div className="ml-auto flex gap-4 text-xl">
+            <div className="ml-auto flex shrink-0 gap-1 text-lg">
               <button
                 onClick={() => handleEdit(p.id)}
-                className="active:opacity-70 duration-200"
+                aria-label={`Edit ${p.name}`}
+                className="flex h-11 w-11 items-center justify-center rounded-xl transition hover:bg-white/10 hover:text-white"
               >
                 <FaRegEdit />
               </button>
               <button
                 onClick={() => handleDelete(p.id)}
-                className="active:text-red-600 duration-200"
+                aria-label={`Delete ${p.name}`}
+                className="flex h-11 w-11 items-center justify-center rounded-xl transition hover:bg-red-400/10 hover:text-red-400"
               >
                 <FaTrashCan />
               </button>
             </div>
           </div>
         ))}
+        {allProds.length === 0 && <p className="rounded-xl border border-dashed border-white/15 p-5 text-sm text-lightGray">No products found.</p>}
         <AnimatePresence>
           {modal.delete && (
             <DeleteProductModal

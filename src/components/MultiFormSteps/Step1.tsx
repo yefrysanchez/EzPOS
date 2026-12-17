@@ -82,18 +82,17 @@ const Step1 = () => {
       if (!res.ok) {
         throw new Error(`Error ${res.status}: Unable to create employees.`);
       }
-
+      resetForm();
+      setTrigger(!trigger)
     } catch (e) {
       setError((e as Error).message || "An unexpected error occurred.");
     } finally {
-      resetForm();
-      setTrigger(!trigger)
       setIsLoading(false);
     }
   };
 
   const handleNext = () => {
-    if (employees.length < 1) {
+    if (!employees.some((employee) => employee.isAdmin)) {
       setError("Please provide at least 1 Admin.");
       return;
     }
@@ -148,12 +147,13 @@ const Step1 = () => {
           />
         </label>
       </div>
-      <div className="flex flex-col md:flex-row gap-4 mb-4">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <input
           onChange={(e) => setFirstName(e.target.value)}
           value={firstName}
           className="form-input"
           placeholder="First Name"
+          aria-label="First name"
           required
           type="text"
         />
@@ -162,6 +162,7 @@ const Step1 = () => {
           value={lastName}
           className="form-input"
           placeholder="Last Name"
+          aria-label="Last name"
           required
           type="text"
         />
@@ -171,10 +172,13 @@ const Step1 = () => {
           onChange={handlePin}
           className="form-input"
           placeholder="PIN"
+          aria-label="Employee PIN"
           value={pin}
           required
           name="pin"
-          type="number"
+          type="text"
+          inputMode="numeric"
+          maxLength={4}
         />
       </div>
       <button
@@ -215,10 +219,11 @@ const Step1 = () => {
           <span className="text-sm">Employee</span>
         </div>
       </div>
+      {!employees.some((employee) => employee.isAdmin) && <p className="mt-3 text-left text-sm text-gray">Add at least one administrator to continue.</p>}
       <button
         onClick={handleNext}
         disabled={isLoading}
-        className="bg-black mt-auto self-end placeholder:text-gray w-28 h-16 p-4 rounded-xl font-bold text-white cursor-pointer"
+        className="mt-4 min-h-12 self-end rounded-xl bg-black px-6 py-3 font-bold text-white transition hover:bg-darkGray disabled:opacity-50"
         type="button"
       >
         Next

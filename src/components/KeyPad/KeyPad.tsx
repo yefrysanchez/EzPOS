@@ -21,6 +21,7 @@ const KeyPad: React.FC<KeyPadType> = ({ setIsSelected, user }) => {
     null, "0", "DEL",
   ];
   const [PIN, setPIN] = useState<string[]>([]);
+  const invalidPIN = PIN.length === 4 && PIN.join("") !== user?.pin;
 
   const handlePIN = (value: string | null) => {
     if (value === "DEL") {
@@ -42,40 +43,46 @@ const KeyPad: React.FC<KeyPadType> = ({ setIsSelected, user }) => {
   }, [PIN, user, navigate, dispatch]); // Added user and navigate to dependency array
 
   return (
-    <div className="bg-darkGray relative h-full flex flex-col justify-center items-center gap-4">
-      <div
+    <div className="relative flex h-full flex-col items-center overflow-y-auto bg-darkGray px-4 py-16">
+      <button type="button" aria-label="Close keypad"
         onClick={() => setIsSelected(false)}
-        className="absolute right-4 top-4 text-6xl cursor-pointer"
+        className="absolute right-4 top-4 rounded-lg text-5xl text-white"
       >
         <IoIosClose />
-      </div>
+      </button>
 
-      <div className="text-center">
-        <p>Enter your PIN for:</p>
-        <p className="text-white font-bold uppercase">{user?.name}</p>
-      </div>
-      <div className="flex gap-2">
-        {Array.from({ length: 4 }, (_, index) => (
-          <div
-            key={index}
-            className={`h-4 w-4 rounded-full ${PIN[index] ? "bg-white" : "bg-gray"} duration-300`}
-          ></div>
-        ))}
-      </div>
+      <div className="my-auto flex shrink-0 flex-col items-center gap-4">
+        <div className="text-center">
+          <p>Enter your PIN for:</p>
+          <p className="text-white font-bold uppercase">{user?.name}</p>
+        </div>
+        <div className="flex gap-2">
+          {Array.from({ length: 4 }, (_, index) => (
+            <div
+              key={index}
+              className={`h-4 w-4 rounded-full ${PIN[index] ? "bg-white" : "bg-gray"} duration-300`}
+            ></div>
+          ))}
+        </div>
+        <p role="status" className={`min-h-5 text-center text-sm ${invalidPIN ? "text-red-300" : "text-lightGray"}`}>
+          {invalidPIN ? "Incorrect PIN. Use DEL to try again." : "Enter your four-digit PIN."}
+        </p>
 
-      <div className="grid grid-cols-3 gap-4 select-none">
-        {keys.map((k, i) => (
-          <button
-            onClick={() => handlePIN(k)}
-            value={k || ""}
-            key={i}
-            className={`${k === null ? "cursor-auto" : "bg-gray text-2xl flex justify-center items-center active:bg-purple active:text-black duration-200 h-20 w-20 rounded-md"}`}
-            disabled={PIN.length >= 4 && k !== "DEL"} // Disable buttons if PIN is full
-            aria-label={k ? `Input ${k}` : 'Delete last digit'}
-          >
-            {k}
-          </button>
-        ))}
+        <div className="grid select-none grid-cols-3 gap-3 sm:gap-4">
+          {keys.map((k, i) => (
+            <button
+              onClick={() => handlePIN(k)}
+              value={k || ""}
+              key={i}
+              className={`${k === null ? "invisible" : "flex h-16 w-16 items-center justify-center rounded-xl bg-gray text-2xl text-white transition hover:bg-white/20 active:bg-purple active:text-black sm:h-20 sm:w-20"}`}
+              disabled={k === null || (PIN.length >= 4 && k !== "DEL")}
+              aria-label={k === "DEL" ? "Delete last digit" : k ? `Input ${k}` : undefined}
+              aria-hidden={k === null}
+            >
+              {k}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

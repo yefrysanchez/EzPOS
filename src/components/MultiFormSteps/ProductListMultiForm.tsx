@@ -22,6 +22,7 @@ const ProductListMultiForm: React.FC<PropsType> = ({ trigger, setTrigger }) => {
   const url = "";
 
   const handleRemoveProduct = async (productId: number) => {
+    setError(null);
     try {
       const res = await fetch(`${url}products/${productId}`, {
         method: "DELETE",
@@ -29,12 +30,11 @@ const ProductListMultiForm: React.FC<PropsType> = ({ trigger, setTrigger }) => {
       if (!res.ok) {
         throw new Error(`Error: ${res.status}`);
       }
+      setTrigger(!trigger);
 
     } catch (error) {
       console.error(`Error: ${error}`);
       setError("Failed to remove product.");
-    } finally {
-      setTrigger(!trigger);
     }
   };
 
@@ -61,7 +61,7 @@ const ProductListMultiForm: React.FC<PropsType> = ({ trigger, setTrigger }) => {
   }, [trigger]);
 
   return (
-    <div className="bg-lightGray/10 relative p-2 text-white text-start rounded-lg h-32 mb-4 grid grid-cols-2 gap-1 overflow-y-scroll hide-scrollbar-firefox hide-scrollbar-webkit">
+    <div className="relative mb-4 flex max-h-52 min-h-20 flex-col gap-2 overflow-y-auto rounded-xl bg-lightGray/10 p-2 text-start text-white">
       {loading && <div className="text-black absolute inset-0"><Loading /></div>}
       {error && <span className="text-red-500">{error}</span>}
       {products.length < 1 && !loading && !error && <span className="text-black select-none">No Products</span>}
@@ -74,19 +74,19 @@ const ProductListMultiForm: React.FC<PropsType> = ({ trigger, setTrigger }) => {
             animate="enter"
             exit="exit"
             key={p.id}
-            className="bg-darkGray overflow-hidden h-24 rounded-lg w-full pl-2 flex justify-between"
+            className="flex min-h-16 w-full min-w-0 items-center justify-between overflow-hidden rounded-xl bg-darkGray pl-3"
           >
-            <div className="flex flex-col justify-center h-full w-4/5">
-              <span className="text-lg capitalize font-bold text-nowrap whitespace-nowrap text-ellipsis overflow-hidden w-full">
+            <div className="flex min-w-0 flex-1 flex-col justify-center py-2">
+              <span className="truncate text-base font-bold capitalize" title={p.name}>
                 {p.name}
               </span>
-              <span className="text-sm font-light text-nowrap whitespace-nowrap text-ellipsis overflow-hidden w-full">
+              <span className="truncate text-xs text-lightGray" title={productCategory?.name}>
                 {productCategory ? productCategory.name : "Unknown Category"}
               </span>
               <span className="text-sm">${p.price.toFixed(2)}</span>
             </div>
             <button
-              className="h-full flex justify-center items-center text-4xl w-1/5 hover:bg-red-600 transition"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-3xl text-red-300 transition hover:bg-red-600 hover:text-white"
               type="button"
               onClick={() => handleRemoveProduct(p.id)}
               aria-label={`Remove ${p.name}`}
