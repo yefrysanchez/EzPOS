@@ -7,6 +7,7 @@ import { fade } from "../../animations/animations";
 import { useDispatch } from "react-redux";
 import { removeEmployees } from "../../store/authSlice";
 import { EmployeeType } from "../../types/types";
+import AlertError from "../Alerts/AlertError";
 
 type ModalType = {
   edit: boolean;
@@ -29,6 +30,7 @@ const EmployeeDeleteModal: React.FC<EmployeeDeleteModalType> = ({
   em,
 }) => {
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const dispatch = useDispatch();
 
   const url = "";
@@ -38,23 +40,24 @@ const EmployeeDeleteModal: React.FC<EmployeeDeleteModalType> = ({
   };
 
   const handleDelete = async () => {
+    setIsLoading(true);
+    setError(null);
     try {
       const res = await fetch(`${url}employees/${em?.id}`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
       });
       if (!res.ok) {
-        throw new Error(`Error ${res.status}: Unable to create employees.`);
+        const details = await res.json();
+        throw new Error(details.message || "Unable to delete employee.");
       }
       dispatch(removeEmployees(em?.id));
-    } catch (e) {
-      console.error(`${e}`);
-
-      // setError((e as Error).message || "An unexpected error occurred.");
-    } finally {
       setTrigger(!trigger);
+      closeModal();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Unable to delete employee.");
+    } finally {
       setIsLoading(false);
-      closeModal()
     }
   };
 
@@ -79,6 +82,7 @@ const EmployeeDeleteModal: React.FC<EmployeeDeleteModalType> = ({
           </p>
           <p></p>
         </div>
+        {error && <AlertError error={error} />}
         <div className="flex gap-2">
           <button
             onClick={closeModal}
@@ -88,7 +92,8 @@ const EmployeeDeleteModal: React.FC<EmployeeDeleteModalType> = ({
           </button>
           <button
             onClick={handleDelete}
-            className="rounded-md min-w-[100px] px-6 py-2 bg-red-600 text-white active:bg-red-700"
+            disabled={isLoading}
+            className="rounded-md min-w-[100px] px-6 py-2 bg-red-600 text-white active:bg-red-700 disabled:opacity-50"
           >
             {isLoading ? <Loading /> : "Delete"}
           </button>

@@ -35,7 +35,8 @@ const EmployeeBadge: React.FC<EmployeeBadgeType> = ({ name, isAdmin, id, setErro
         headers: { "Content-Type": "application/json" },
       });
       if (!res.ok) {
-        throw new Error(`Error ${res.status}: Unable to create employees.`);
+        const details = await res.json();
+        throw new Error(details.message || "Unable to remove employee.");
       }
       dispatch(removeEmployees(id))
     } catch (e) {

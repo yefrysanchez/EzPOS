@@ -188,6 +188,22 @@ function response(data: unknown, status = 200): Response {
   });
 }
 
+function protectLastAdmin(db: Database, employeeId: number, accountId: number) {
+  const lastAdmin = rows(
+    db,
+    `SELECT id FROM employees
+     WHERE id = ? AND accountId = ? AND isAdmin = 1
+       AND (SELECT COUNT(*) FROM employees WHERE accountId = ? AND isAdmin = 1) = 1`,
+    [employeeId, accountId, accountId],
+  );
+  if (lastAdmin.length) {
+    throw new RequestError(
+      "At least one administrator is required. Add another administrator first.",
+      409,
+    );
+  }
+}
+
 /** Local replacement for the app's former HTTP API; never sends a network request. */
 export async function localFetch(
   path: string,
@@ -356,8 +372,10 @@ export async function localFetch(
         };
       }
       if (method === "DELETE" && segments.length === 2) {
+        const id = positiveId(segments[1]);
+        if (table === "employees") protectLastAdmin(db, id, accountId);
         db.run(`DELETE FROM ${table} WHERE id = ? AND accountId = ?`, [
-          positiveId(segments[1]),
+          id,
           accountId,
         ]);
         if (!db.getRowsModified())
@@ -372,13 +390,15 @@ export async function localFetch(
         const pin = text(body.pin, "PIN");
         if (!/^\d{4}$/.test(pin))
           throw new RequestError("PIN must contain 4 digits.");
+        const employeeId = positiveId(body.id);
+        if (!body.isAdmin) protectLastAdmin(db, employeeId, accountId);
         db.run(
           "UPDATE employees SET name = ?, pin = ?, isAdmin = ? WHERE id = ? AND accountId = ?",
           [
             `${text(body.firstName, "First name")} ${text(body.lastName, "Last name")}`,
             pin,
             Number(Boolean(body.isAdmin)),
-            positiveId(body.id),
+            employeeId,
             accountId,
           ],
         );
